@@ -713,52 +713,52 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
   ];
 
   return (
-    <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between h-full min-h-[560px] lg:min-h-[590px]">
+    <div className="bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 p-3.5 sm:p-6 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between h-full lg:min-h-[590px]">
       <div>
         {/* 1. Clean Studio Top Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-slate-100 pb-2.5 sm:pb-4 mb-3 sm:mb-5">
           {/* Record vs Upload Segmented Control */}
-          <div className="flex items-center bg-slate-100/90 p-0.5 rounded-xl text-xs font-medium">
+          <div className="flex items-center bg-slate-100/90 p-0.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-medium">
             <button
               type="button"
               onClick={() => setActiveTab("mic")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === "mic"
                   ? "bg-white text-slate-950 shadow-2xs"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
-              <Mic className="w-3.5 h-3.5" />
+              <Mic className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span>Record</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("upload")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === "upload"
                   ? "bg-white text-slate-950 shadow-2xs"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
-              <Upload className="w-3.5 h-3.5" />
+              <Upload className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span>Upload</span>
             </button>
           </div>
 
           {/* Right Quiet Utility Actions */}
-          <div className="flex items-center gap-3.5 text-xs">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 text-[11px] sm:text-xs">
             {activeTab === "mic" && !isRecording && !hasAudio && (
               <button
                 type="button"
                 onClick={handleTestMic}
-                className={`flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                   isTestingMic
                     ? "text-[#4942D4] font-medium"
                     : "text-slate-500 hover:text-slate-900"
                 }`}
                 title="Test microphone input levels"
               >
-                <Activity className="w-3.5 h-3.5" />
+                <Activity className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>{isTestingMic ? `Mic ${testMicLevel}%` : "Test mic"}</span>
               </button>
             )}
@@ -776,8 +776,8 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                 </button>
 
                 {showSampleMenu && (
-                  <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white rounded-2xl border border-slate-200/90 shadow-[0_12px_36px_rgba(30,27,94,0.12)] p-2 z-30">
-                    <div className="px-2.5 py-1.5 text-xs font-medium text-slate-500 border-b border-slate-100">
+                  <div className="absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-2rem))] sm:w-80 bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-[0_12px_36px_rgba(30,27,94,0.12)] p-1.5 sm:p-2 z-30">
+                    <div className="px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-slate-500 border-b border-slate-100">
                       Sample recordings
                     </div>
                     <div className="divide-y divide-slate-100 mt-1">
@@ -786,12 +786,12 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                           key={sc.id}
                           type="button"
                           onClick={() => handleLoadSampleScenario(sc)}
-                          className="w-full text-left px-2.5 py-2.5 rounded-xl hover:bg-[#EEF0FF]/60 transition-colors cursor-pointer"
+                          className="w-full text-left px-2.5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl hover:bg-[#EEF0FF]/60 transition-colors cursor-pointer"
                         >
-                          <div className="text-xs font-medium text-slate-900">
+                          <div className="text-[11px] sm:text-xs font-medium text-slate-900">
                             {sc.title}
                           </div>
-                          <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
+                          <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 line-clamp-1">
                             {sc.subtitle}
                           </div>
                         </button>
@@ -806,17 +806,17 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
 
         {/* 2. Hardware / Mic Error Alert */}
         {micError && (
-          <div className="mb-5 p-4 bg-[#FFF1F3] border border-[#F41D48]/25 rounded-xl text-xs text-rose-950 space-y-3">
-            <div className="flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 text-[#F41D48] mt-0.5" />
+          <div className="mb-3.5 sm:mb-5 p-3 sm:p-4 bg-[#FFF1F3] border border-[#F41D48]/25 rounded-xl text-[11px] sm:text-xs text-rose-950 space-y-2.5 sm:space-y-3">
+            <div className="flex items-start gap-2">
+              <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#F41D48] mt-0.5" />
               <div className="leading-relaxed">{micError}</div>
             </div>
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F41D48]/15">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-2 border-t border-[#F41D48]/15">
               <button
                 type="button"
                 onClick={() => handleLoadSampleScenario(SAMPLE_VOICE_CASES[0])}
                 disabled={isGeneratingDemo || disabled}
-                className="px-3 py-1.5 rounded-lg bg-[#4942D4] hover:bg-[#3B34B8] text-white text-xs font-medium transition-colors cursor-pointer"
+                className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-[#4942D4] hover:bg-[#3B34B8] text-white text-[11px] sm:text-xs font-medium transition-colors cursor-pointer"
               >
                 Try sample voice
               </button>
@@ -826,14 +826,14 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                   setMicError(null);
                   setActiveTab("upload");
                 }}
-                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition-colors cursor-pointer"
+                className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer"
               >
                 Upload file
               </button>
               <button
                 type="button"
                 onClick={startRecording}
-                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition-colors cursor-pointer"
+                className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer"
               >
                 Retry mic
               </button>
@@ -843,9 +843,9 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
 
         {/* 3. Interactive Practice Phrase Teleprompter */}
         {promptToRead && (
-          <div className="mb-6 pb-5 border-b border-slate-100 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-slate-500">
+          <div className="mb-3.5 sm:mb-6 pb-3.5 sm:pb-5 border-b border-slate-100 space-y-2.5 sm:space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-slate-500">
                 <span className="font-medium text-slate-700">Read aloud</span>
                 {selectedPrompt?.targetPhonemes && selectedPrompt.targetPhonemes.length > 0 && (
                   <>
@@ -857,12 +857,12 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
-                <div className="flex items-center bg-slate-100/90 p-0.5 rounded-lg text-[11px]">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                <div className="flex items-center bg-slate-100/90 p-0.5 rounded-lg text-[10px] sm:text-[11px]">
                   <button
                     type="button"
                     onClick={() => setTeleprompterMode("plain")}
-                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                    className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md transition-colors cursor-pointer ${
                       teleprompterMode === "plain"
                         ? "bg-white text-slate-950 font-medium shadow-2xs"
                         : "text-slate-500 hover:text-slate-900"
@@ -873,7 +873,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                   <button
                     type="button"
                     onClick={() => setTeleprompterMode("syllables")}
-                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                    className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md transition-colors cursor-pointer ${
                       teleprompterMode === "syllables"
                         ? "bg-white text-slate-950 font-medium shadow-2xs"
                         : "text-slate-500 hover:text-slate-900"
@@ -885,7 +885,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                     <button
                       type="button"
                       onClick={() => setTeleprompterMode("ipa")}
-                      className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md transition-colors cursor-pointer ${
                         teleprompterMode === "ipa"
                           ? "bg-white text-slate-950 font-medium shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -901,7 +901,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                     type="button"
                     onClick={handleShuffleClick}
                     disabled={isRecording || isAnalyzing}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-[#4942D4] hover:bg-slate-100 transition-colors cursor-pointer"
+                    className="p-1 sm:p-1.5 rounded-lg text-slate-500 hover:text-[#4942D4] hover:bg-slate-100 transition-colors cursor-pointer"
                     title="Next phrase"
                   >
                     <Shuffle
@@ -918,7 +918,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                     setPromptVoice((prev) => (prev === "Kore" ? "Zephyr" : "Kore"))
                   }
                   disabled={isPlayingPromptAudio}
-                  className="px-2 py-1 rounded-lg text-[11px] text-slate-500 hover:text-slate-950 hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg text-[10px] sm:text-[11px] text-slate-500 hover:text-slate-950 hover:bg-slate-100 transition-colors cursor-pointer"
                   title="Switch model coach voice"
                 >
                   {promptVoice}
@@ -930,7 +930,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                     setPromptSpeechRate((prev) => (prev === "normal" ? "slow" : "normal"))
                   }
                   disabled={isPlayingPromptAudio}
-                  className="px-2 py-1 rounded-lg text-[11px] font-mono tabular-nums text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg text-[10px] sm:text-[11px] font-mono tabular-nums text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors cursor-pointer"
                   title="Toggle normal (1.0x) vs slow (0.75x) speed"
                 >
                   {promptSpeechRate === "slow" ? "0.75x" : "1.0x"}
@@ -939,22 +939,22 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                 <button
                   type="button"
                   onClick={handlePlayPromptModel}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
                     isPlayingPromptAudio
                       ? "bg-[#4942D4] text-white"
                       : "text-[#4942D4] hover:bg-[#EEF0FF]"
                   }`}
                 >
-                  <Volume2 className="w-3.5 h-3.5" />
+                  <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   <span>{isPlayingPromptAudio ? "Stop" : "Listen"}</span>
                 </button>
               </div>
             </div>
 
             {/* Teleprompter Text */}
-            <div className="py-3 text-center select-text">
+            <div className="py-1.5 sm:py-3 text-center select-text">
               {teleprompterMode === "plain" && (
-                <div className="text-xl sm:text-[1.6rem] font-serif text-slate-900 leading-[1.5] max-w-2xl mx-auto">
+                <div className="text-[17px] sm:text-[1.6rem] font-serif text-slate-900 leading-[1.45] sm:leading-[1.5] max-w-2xl mx-auto">
                   “
                   {promptToRead.split(" ").map((word, idx) => {
                     const clean = word.replace(/[^a-zA-Z'-]/g, "");
@@ -963,7 +963,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                       <span
                         key={idx}
                         onClick={() => handleWordClick(word)}
-                        className={`inline-block px-1 mx-0.5 rounded-md cursor-pointer transition-colors ${
+                        className={`inline-block px-0.5 sm:px-1 mx-0.5 rounded-md cursor-pointer transition-colors ${
                           isWordActive
                             ? "bg-[#EEF0FF] text-[#2E279D]"
                             : "hover:bg-[#EBF6FF] hover:text-[#4942D4]"
@@ -979,23 +979,23 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
               )}
 
               {teleprompterMode === "syllables" && (
-                <div className="text-base sm:text-lg font-mono text-slate-800 leading-relaxed max-w-2xl mx-auto py-2">
+                <div className="text-sm sm:text-lg font-mono text-slate-800 leading-relaxed max-w-2xl mx-auto py-1 sm:py-2">
                   {selectedPrompt?.syllableBreakdown || promptToRead}
                 </div>
               )}
 
               {teleprompterMode === "ipa" && selectedPrompt?.phoneticTranscription && (
-                <div className="text-base sm:text-lg font-mono text-[#4942D4] leading-relaxed max-w-2xl mx-auto py-2">
+                <div className="text-sm sm:text-lg font-mono text-[#4942D4] leading-relaxed max-w-2xl mx-auto py-1 sm:py-2">
                   {selectedPrompt.phoneticTranscription}
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-400">
               <span>
                 {clickedWord
                   ? `Playing "${clickedWord}"...`
-                  : "Click any word to hear its pronunciation"}
+                  : "Tap any word to hear pronunciation"}
               </span>
               {selectedPrompt?.focusHint && (
                 <span className="text-slate-500">{selectedPrompt.focusHint}</span>
@@ -1007,11 +1007,11 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
 
       {/* 4. Visualizer & Controls */}
       {activeTab === "mic" && (
-        <div className="flex flex-col items-center justify-center space-y-5">
+        <div className="flex flex-col items-center justify-center space-y-3 sm:space-y-5">
           {/* Refined Studio Visualizer Stage */}
-          <div className="w-full h-36 bg-gradient-to-b from-[#F8FAFC] to-white rounded-2xl overflow-hidden relative border border-slate-200/80 flex items-center justify-center">
+          <div className="w-full h-24 sm:h-36 bg-gradient-to-b from-[#F8FAFC] to-white rounded-xl sm:rounded-2xl overflow-hidden relative border border-slate-200/80 flex items-center justify-center">
             {/* Visualizer Mode Toggle */}
-            <div className="absolute top-3 right-3.5 z-20 flex items-center gap-2 text-[11px]">
+            <div className="absolute top-2 right-2.5 sm:top-3 sm:right-3.5 z-20 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px]">
               <button
                 type="button"
                 onClick={() => setVisualizerMode("spectrum")}
@@ -1049,8 +1049,8 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
             {/* Live Recording HUD */}
             {isRecording && (
               <>
-                <div className="absolute top-3 left-3.5 z-20 flex items-center gap-2 text-xs text-slate-600">
-                  <div className="w-14 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div className="absolute top-2 left-2.5 sm:top-3 sm:left-3.5 z-20 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-slate-600">
+                  <div className="w-10 sm:w-14 h-1.5 bg-slate-200 rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all duration-75 rounded-full ${
                         audioLevel > 80
@@ -1062,19 +1062,19 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                       style={{ width: `${audioLevel}%` }}
                     />
                   </div>
-                  <span className="font-mono text-[11px] tabular-nums text-slate-500">
+                  <span className="hidden sm:inline font-mono text-[11px] tabular-nums text-slate-500">
                     {audioLevel > 20 ? "Clear" : "Quiet"}
                   </span>
                 </div>
 
-                <div className="absolute top-3 inset-x-0 mx-auto w-max z-20 flex items-center gap-2 text-xs font-mono tabular-nums font-medium">
+                <div className="absolute top-2 sm:top-3 inset-x-0 mx-auto w-max z-20 flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono tabular-nums font-medium">
                   <span
-                    className={`w-2 h-2 rounded-full ${
+                    className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${
                       isPaused ? "bg-[#E5A800]" : "bg-[#F41D48] animate-pulse"
                     }`}
                   />
                   <span className={isPaused ? "text-amber-700" : "text-[#F41D48]"}>
-                    {isPaused ? "Paused" : "Recording"} {formatTime(duration)} / 1:00
+                    {isPaused ? "Paused" : "Rec"} {formatTime(duration)} / 1:00
                   </span>
                 </div>
               </>
@@ -1082,14 +1082,14 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
 
             {/* Idle Stage */}
             {!isRecording && !hasAudio && (
-              <div className="relative z-10 flex flex-col items-center justify-center px-4 text-center">
-                <div className="flex items-center gap-3.5 mb-2.5">
+              <div className="relative z-10 flex flex-col items-center justify-center px-3 sm:px-4 text-center">
+                <div className="flex items-center gap-3 sm:gap-3.5 mb-1.5 sm:mb-2.5">
                   <CartoonPhonetics className="w-10 h-10 hidden sm:block" />
-                  <div className="flex items-center gap-1 h-7">
+                  <div className="flex items-center gap-1 h-5 sm:h-7">
                     {idleEqualizerBars.map((h, i) => (
                       <div
                         key={i}
-                        className={`w-1 rounded-full ${
+                        className={`w-0.5 sm:w-1 rounded-full ${
                           i % 4 === 0
                             ? "bg-[#2EA8FF]/45"
                             : i % 4 === 1
@@ -1099,7 +1099,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                             : "bg-[#FCD31D]/65"
                         }`}
                         style={{
-                          height: `${Math.max(4, h * 0.4)}px`,
+                          height: `${Math.max(4, h * 0.35)}px`,
                           animation: "soundBarDance 2.2s ease-in-out infinite",
                           animationDelay: `${(i * 85) % 1200}ms`,
                         }}
@@ -1107,18 +1107,18 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                     ))}
                   </div>
                 </div>
-                <span className="text-xs text-slate-500">
+                <span className="text-[11px] sm:text-xs text-slate-500">
                   {isTestingMic
                     ? `Microphone active (${testMicLevel}%)`
-                    : "Press Space or click Start Speaking"}
+                    : "Tap Start Speaking to record"}
                 </span>
               </div>
             )}
 
             {/* Captured Audio Preview */}
             {hasAudio && !isRecording && (
-              <div className="relative z-10 flex flex-col items-center justify-center px-6 w-full max-w-md">
-                <div className="flex items-center justify-between w-full mb-2 text-xs">
+              <div className="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 w-full max-w-md">
+                <div className="flex items-center justify-between w-full mb-1.5 sm:mb-2 text-[11px] sm:text-xs">
                   <span className="font-medium text-slate-900 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#4942D4]" />
                     <span>Recording ready</span>
@@ -1130,7 +1130,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
 
                 <div
                   onClick={handleTimelineScrub}
-                  className="w-full flex items-center gap-1 h-8 cursor-pointer py-1"
+                  className="w-full flex items-center gap-0.5 sm:gap-1 h-6 sm:h-8 cursor-pointer py-0.5 sm:py-1"
                   title="Click to jump to position"
                 >
                   {idleEqualizerBars.map((h, i) => {
@@ -1149,7 +1149,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                             : "bg-slate-200 hover:bg-slate-300"
                         }`}
                         style={{
-                          height: `${Math.max(6, (h / 62) * 24)}px`,
+                          height: `${Math.max(5, (h / 62) * 20)}px`,
                         }}
                       />
                     );
@@ -1160,16 +1160,16 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
           </div>
 
           {/* 5. Control Deck */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 w-full">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 w-full">
             {!isRecording && !hasAudio && (
               <>
                 <button
                   type="button"
                   onClick={startRecording}
                   disabled={disabled}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white font-medium text-sm shadow-[0_3px_12px_rgba(73,66,212,0.28)] transition-all duration-150 disabled:opacity-50 cursor-pointer whitespace-nowrap active:scale-[0.99]"
+                  className="flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white font-medium text-xs sm:text-sm shadow-[0_3px_12px_rgba(73,66,212,0.28)] transition-all duration-150 disabled:opacity-50 cursor-pointer whitespace-nowrap active:scale-[0.99]"
                 >
-                  <Mic className="w-4 h-4" />
+                  <Mic className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span>Start Speaking</span>
                 </button>
 
@@ -1177,7 +1177,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                   type="button"
                   onClick={() => handleLoadSampleScenario(SAMPLE_VOICE_CASES[0])}
                   disabled={isGeneratingDemo || disabled}
-                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                  className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-medium text-xs sm:text-sm transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                 >
                   {isGeneratingDemo ? "Loading..." : "Try Sample"}
                 </button>
@@ -1189,7 +1189,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                 <button
                   type="button"
                   onClick={isPaused ? resumeRecording : pauseRecording}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                 >
                   {isPaused ? (
                     <>
@@ -1207,9 +1207,9 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                 <button
                   type="button"
                   onClick={stopRecording}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#F41D48] hover:bg-[#DC163E] text-white font-medium text-sm shadow-[0_3px_12px_rgba(244,29,72,0.28)] transition-colors cursor-pointer tabular-nums"
+                  className="flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl bg-[#F41D48] hover:bg-[#DC163E] text-white font-medium text-xs sm:text-sm shadow-[0_3px_12px_rgba(244,29,72,0.28)] transition-colors cursor-pointer tabular-nums"
                 >
-                  <Square className="w-3.5 h-3.5 fill-white" />
+                  <Square className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white" />
                   <span>Stop ({formatTime(duration)})</span>
                 </button>
               </>
@@ -1220,7 +1220,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                 <button
                   type="button"
                   onClick={togglePreviewPlayback}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-medium text-xs sm:text-sm border border-slate-200 transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-medium text-xs sm:text-sm border border-slate-200 transition-colors cursor-pointer"
                 >
                   {isPlayingPreview ? (
                     <>
@@ -1235,13 +1235,13 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                   )}
                 </button>
 
-                <div className="flex items-center bg-slate-100/90 rounded-xl p-0.5 text-xs font-mono tabular-nums">
+                <div className="flex items-center bg-slate-100/90 rounded-lg sm:rounded-xl p-0.5 text-[11px] sm:text-xs font-mono tabular-nums">
                   {[0.8, 1.0, 1.2].map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => handleSpeedChange(s)}
-                      className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                      className={`px-2 sm:px-2.5 py-1 rounded-md sm:rounded-lg transition-colors cursor-pointer ${
                         playbackSpeed === s
                           ? "bg-white text-slate-950 font-medium shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -1255,7 +1255,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Retake</span>
@@ -1266,7 +1266,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                     type="button"
                     onClick={onAnalyze}
                     disabled={isAnalyzing}
-                    className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white font-medium text-xs sm:text-sm shadow-[0_3px_12px_rgba(73,66,212,0.28)] transition-colors disabled:opacity-50 cursor-pointer"
+                    className="flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white font-medium text-xs sm:text-sm shadow-[0_3px_12px_rgba(73,66,212,0.28)] transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     {isAnalyzing ? (
                       <>
@@ -1286,15 +1286,15 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
 
       {/* 6. Upload File Tab */}
       {activeTab === "upload" && (
-        <div className="py-10 flex flex-col items-center justify-center border border-dashed border-slate-300 bg-slate-50/70 rounded-2xl p-6 text-center">
-          <Upload className="w-5 h-5 text-[#2EA8FF] mb-2.5" />
-          <h4 className="text-sm font-serif font-semibold text-slate-900 mb-1">
+        <div className="py-6 sm:py-10 flex flex-col items-center justify-center border border-dashed border-slate-300 bg-slate-50/70 rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center">
+          <Upload className="w-4 h-4 sm:w-5 sm:h-5 text-[#2EA8FF] mb-2 sm:mb-2.5" />
+          <h4 className="text-xs sm:text-sm font-serif font-semibold text-slate-900 mb-1">
             Upload an audio recording
           </h4>
-          <p className="text-xs text-slate-500 mb-4 max-w-xs">
+          <p className="text-[11px] sm:text-xs text-slate-500 mb-3.5 sm:mb-4 max-w-xs">
             MP3, WAV, M4A, WEBM, or OGG up to 25 MB
           </p>
-          <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white text-xs font-medium shadow-[0_2px_10px_rgba(73,66,212,0.24)] cursor-pointer transition-colors">
+          <label className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white text-xs font-medium shadow-[0_2px_10px_rgba(73,66,212,0.24)] cursor-pointer transition-colors">
             <span>Choose File</span>
             <input
               type="file"
@@ -1304,12 +1304,12 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
             />
           </label>
           {hasAudio && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 p-3 bg-white rounded-xl border border-slate-200 w-full max-w-md">
-              <div className="flex items-center gap-2.5">
+            <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 w-full max-w-md">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={togglePreviewPlayback}
-                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                  className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-[11px] sm:text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                 >
                   {isPlayingPreview ? (
                     <>
@@ -1323,18 +1323,18 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                     </>
                   )}
                 </button>
-                <span className="text-xs text-slate-500 font-mono tabular-nums">
+                <span className="text-[11px] sm:text-xs text-slate-500 font-mono tabular-nums">
                   {formatTime(duration)}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 {onAnalyze && (
                   <button
                     type="button"
                     onClick={onAnalyze}
                     disabled={isAnalyzing}
-                    className="px-4 py-1.5 rounded-lg bg-[#4942D4] hover:bg-[#3B34B8] text-white text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
+                    className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-lg bg-[#4942D4] hover:bg-[#3B34B8] text-white text-[11px] sm:text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     {isAnalyzing ? "Analyzing..." : "Analyze →"}
                   </button>
@@ -1342,7 +1342,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="text-xs text-slate-400 hover:text-slate-700 px-2 py-1 cursor-pointer"
+                  className="text-[11px] sm:text-xs text-slate-400 hover:text-slate-700 px-1.5 sm:px-2 py-1 cursor-pointer"
                   title="Remove audio"
                 >
                   Remove

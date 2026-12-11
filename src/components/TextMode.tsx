@@ -214,14 +214,14 @@ export const TextMode: React.FC<TextModeProps> = ({
           />
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-2.5 sm:space-y-4">
           {/* Mobile View Toggle */}
           <div className="flex lg:hidden items-center justify-center">
-            <div className="inline-flex items-center bg-white/95 backdrop-blur-md p-1 rounded-xl border border-slate-200/80 shadow-2xs text-xs font-medium">
+            <div className="inline-flex items-center bg-white/95 backdrop-blur-md p-0.5 sm:p-1 rounded-lg sm:rounded-xl border border-slate-200/80 shadow-2xs text-[11px] sm:text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setMobileActiveView("guide")}
-                className={`px-4 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-colors cursor-pointer ${
                   mobileActiveView === "guide"
                     ? "bg-[#4942D4] text-white"
                     : "text-slate-600 hover:text-slate-900"
@@ -232,7 +232,7 @@ export const TextMode: React.FC<TextModeProps> = ({
               <button
                 type="button"
                 onClick={() => setMobileActiveView("editor")}
-                className={`px-4 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-colors cursor-pointer ${
                   mobileActiveView === "editor"
                     ? "bg-[#4942D4] text-white"
                     : "text-slate-600 hover:text-slate-900"
@@ -243,21 +243,21 @@ export const TextMode: React.FC<TextModeProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-stretch">
             {/* LEFT COLUMN: Clean Writing Reference & Guide (5 cols) */}
             <div
               className={`lg:col-span-5 ${
                 mobileActiveView === "guide" ? "block" : "hidden lg:block"
               }`}
             >
-              <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] p-5 sm:p-6 flex flex-col h-[560px] lg:h-[590px]">
+              <div className="bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] p-3.5 sm:p-6 flex flex-col max-h-[70vh] sm:max-h-none sm:h-[560px] lg:h-[590px]">
                 {/* Assistant Sub-Navigation */}
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
-                  <div className="flex items-center bg-slate-100/90 p-0.5 rounded-xl text-xs font-medium">
+                <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-4 border-b border-slate-100">
+                  <div className="flex items-center bg-slate-100/90 p-0.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-medium overflow-x-auto no-scrollbar">
                     <button
                       type="button"
                       onClick={() => setLeftTab("structure")}
-                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                         leftTab === "structure"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -268,7 +268,7 @@ export const TextMode: React.FC<TextModeProps> = ({
                     <button
                       type="button"
                       onClick={() => setLeftTab("transitions")}
-                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                         leftTab === "transitions"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -279,7 +279,7 @@ export const TextMode: React.FC<TextModeProps> = ({
                     <button
                       type="button"
                       onClick={() => setLeftTab("slips")}
-                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                         leftTab === "slips"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -292,21 +292,21 @@ export const TextMode: React.FC<TextModeProps> = ({
 
                 {/* TAB 1: Structure Guide */}
                 {leftTab === "structure" && (
-                  <div className="flex-1 flex flex-col justify-between overflow-hidden pt-4">
-                    <div className="overflow-y-auto pr-1 space-y-4">
-                      <div className="flex items-start justify-between gap-3">
+                  <div className="flex-1 flex flex-col justify-between overflow-hidden pt-3 sm:pt-4">
+                    <div className="overflow-y-auto pr-1 space-y-3 sm:space-y-4">
+                      <div className="flex items-start justify-between gap-2 sm:gap-3">
                         <div>
-                          <h3 className="text-base font-serif font-semibold text-slate-900">
+                          <h3 className="text-sm sm:text-base font-serif font-semibold text-slate-900">
                             {activeTemplate.title}
                           </h3>
-                          <p className="text-xs text-slate-500 mt-0.5">
+                          <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                             {activeTemplate.subtitle}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleLoadBlueprint(writingTrack === "essay" ? "essay" : "paragraph")}
-                          className="text-xs font-medium text-[#4942D4] hover:underline underline-offset-4 shrink-0 cursor-pointer"
+                          className="text-[11px] sm:text-xs font-medium text-[#4942D4] hover:underline underline-offset-4 shrink-0 cursor-pointer"
                         >
                           Load example
                         </button>
@@ -321,11 +321,11 @@ export const TextMode: React.FC<TextModeProps> = ({
                             "bg-[#FEF9C3] text-[#A16207]",
                           ];
                           return (
-                            <div key={idx} className="py-3.5 space-y-1.5">
+                            <div key={idx} className="py-2.5 sm:py-3.5 space-y-1 sm:space-y-1.5">
                               <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-2.5">
+                                <div className="flex items-center gap-2 sm:gap-2.5">
                                   <span
-                                    className={`w-5 h-5 rounded-full font-mono text-[11px] font-semibold flex items-center justify-center shrink-0 ${
+                                    className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full font-mono text-[10px] sm:text-[11px] font-semibold flex items-center justify-center shrink-0 ${
                                       stepTints[idx % stepTints.length]
                                     }`}
                                   >
@@ -338,13 +338,13 @@ export const TextMode: React.FC<TextModeProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleInsertConnector(item.starter)}
-                                  className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-[#4942D4] transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-slate-500 hover:text-[#4942D4] transition-colors cursor-pointer"
                                 >
                                   <Plus className="w-3 h-3" />
                                   <span>Insert</span>
                                 </button>
                               </div>
-                              <p className="text-xs text-slate-500 leading-relaxed pl-7.5">
+                              <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed pl-6 sm:pl-7.5">
                                 {item.tip}
                               </p>
                             </div>
@@ -353,7 +353,7 @@ export const TextMode: React.FC<TextModeProps> = ({
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-500 pt-3.5 border-t border-slate-100">
+                    <p className="text-[11px] sm:text-xs text-slate-500 pt-2.5 sm:pt-3.5 border-t border-slate-100">
                       Focus each paragraph on one clear idea supported by evidence.
                     </p>
                   </div>
@@ -361,10 +361,10 @@ export const TextMode: React.FC<TextModeProps> = ({
 
                 {/* TAB 2: Transitions */}
                 {leftTab === "transitions" && (
-                  <div className="flex-1 overflow-y-auto pt-4 pr-1 divide-y divide-slate-100">
+                  <div className="flex-1 overflow-y-auto pt-3 sm:pt-4 pr-1 divide-y divide-slate-100">
                     {TRANSITIONS_LIBRARY.map((grp, idx) => (
-                      <div key={idx} className="py-3.5 first:pt-0 space-y-2">
-                        <span className="text-xs font-medium text-slate-400 block">
+                      <div key={idx} className="py-2.5 sm:py-3.5 first:pt-0 space-y-1.5 sm:space-y-2">
+                        <span className="text-[11px] sm:text-xs font-medium text-slate-400 block">
                           {grp.category}
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -373,7 +373,7 @@ export const TextMode: React.FC<TextModeProps> = ({
                               key={w}
                               type="button"
                               onClick={() => handleInsertConnector(w)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-50 hover:bg-[#EEF0FF] border border-slate-200/80 hover:border-[#4942D4]/35 text-slate-800 hover:text-[#2E279D] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-mono bg-slate-50 hover:bg-[#EEF0FF] border border-slate-200/80 hover:border-[#4942D4]/35 text-slate-800 hover:text-[#2E279D] transition-colors cursor-pointer"
                             >
                               <span>{w}</span>
                               {copiedTransition === w && (
@@ -389,8 +389,8 @@ export const TextMode: React.FC<TextModeProps> = ({
 
                 {/* TAB 3: Common ESL Slips */}
                 {leftTab === "slips" && (
-                  <div className="flex-1 overflow-y-auto pt-4 pr-1">
-                    <p className="text-xs text-slate-500 mb-3">
+                  <div className="flex-1 overflow-y-auto pt-3 sm:pt-4 pr-1">
+                    <p className="text-[11px] sm:text-xs text-slate-500 mb-2.5 sm:mb-3">
                       Select a common sentence slip to load and review its correction.
                     </p>
                     <div className="divide-y divide-slate-100">
@@ -404,12 +404,12 @@ export const TextMode: React.FC<TextModeProps> = ({
                             setAnalysisError(null);
                             setMobileActiveView("editor");
                           }}
-                          className="w-full text-left py-3.5 hover:bg-slate-50 px-2.5 -mx-2.5 rounded-xl transition-colors cursor-pointer"
+                          className="w-full text-left py-2.5 sm:py-3.5 hover:bg-slate-50 px-2 sm:px-2.5 -mx-2 sm:-mx-2.5 rounded-lg sm:rounded-xl transition-colors cursor-pointer"
                         >
-                          <div className="font-mono text-xs text-[#4942D4] font-medium">
+                          <div className="font-mono text-[11px] sm:text-xs text-[#4942D4] font-medium">
                             {chip.label}
                           </div>
-                          <div className="text-xs text-slate-500 line-clamp-1 mt-1">
+                          <div className="text-[11px] sm:text-xs text-slate-500 line-clamp-1 mt-0.5 sm:mt-1">
                             “{chip.text}”
                           </div>
                         </button>
@@ -422,18 +422,18 @@ export const TextMode: React.FC<TextModeProps> = ({
 
             {/* RIGHT COLUMN: Serene Writing Canvas (7 cols) */}
             <div
-              className={`lg:col-span-7 space-y-3 ${
+              className={`lg:col-span-7 space-y-2.5 sm:space-y-3 ${
                 mobileActiveView === "editor" ? "block" : "hidden lg:block"
               }`}
             >
-              <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/80 p-5 sm:p-7 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] flex flex-col h-[560px] lg:h-[590px]">
+              <div className="bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 p-3.5 sm:p-7 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] flex flex-col min-h-[340px] sm:h-[560px] lg:h-[590px]">
                 {/* Top Track & Register Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
-                  <div className="flex items-center bg-slate-100/90 p-0.5 rounded-xl text-xs font-medium">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-slate-100 pb-2.5 sm:pb-4 mb-3 sm:mb-5">
+                  <div className="flex items-center bg-slate-100/90 p-0.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-medium">
                     <button
                       type="button"
                       onClick={() => setWritingTrack("paragraph")}
-                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                         writingTrack === "paragraph"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -444,7 +444,7 @@ export const TextMode: React.FC<TextModeProps> = ({
                     <button
                       type="button"
                       onClick={() => setWritingTrack("essay")}
-                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                         writingTrack === "essay"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -455,7 +455,7 @@ export const TextMode: React.FC<TextModeProps> = ({
                     <button
                       type="button"
                       onClick={() => setWritingTrack("quick")}
-                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                         writingTrack === "quick"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -469,7 +469,7 @@ export const TextMode: React.FC<TextModeProps> = ({
                     value={context}
                     onChange={(e) => setContext(e.target.value)}
                     aria-label="Target writing register"
-                    className="text-xs bg-slate-50 hover:bg-slate-100 border border-slate-200/80 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:border-[#4942D4] cursor-pointer transition-colors"
+                    className="text-[11px] sm:text-xs bg-slate-50 hover:bg-slate-100 border border-slate-200/80 rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-700 font-medium focus:outline-none focus:border-[#4942D4] cursor-pointer transition-colors"
                   >
                     <option value="Academic / Formal Essay">Academic / Formal</option>
                     <option value="Workplace / Business Email">Workplace / Business</option>
@@ -500,12 +500,12 @@ export const TextMode: React.FC<TextModeProps> = ({
                       ? "Write your paragraph here following Point → Explanation → Evidence → Link..."
                       : "Write or paste English text to check grammar, vocabulary, and natural phrasing..."
                   }
-                  className="flex-1 w-full py-1 bg-transparent text-slate-900 text-[15px] sm:text-base focus:outline-none resize-none leading-[1.75] placeholder:text-slate-400"
+                  className="flex-1 min-h-[190px] sm:min-h-0 w-full py-1 bg-transparent text-slate-900 text-sm sm:text-base focus:outline-none resize-none leading-[1.65] sm:leading-[1.75] placeholder:text-slate-400"
                 />
 
                 {/* Quiet Footer Action Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 mt-2 border-t border-slate-100">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pt-3 sm:pt-4 mt-2 border-t border-slate-100">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs text-slate-500">
                     <span className="font-mono tabular-nums text-slate-700">
                       {wordCount} {wordCount === 1 ? "word" : "words"}
                     </span>
@@ -552,7 +552,7 @@ export const TextMode: React.FC<TextModeProps> = ({
                     type="button"
                     onClick={handleAnalyze}
                     disabled={!inputText.trim() || isAnalyzing}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white font-medium text-xs sm:text-sm shadow-[0_3px_12px_rgba(73,66,212,0.28)] transition-all duration-150 disabled:opacity-40 disabled:shadow-none disabled:pointer-events-none cursor-pointer ml-auto whitespace-nowrap active:scale-[0.99]"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white font-medium text-xs sm:text-sm shadow-[0_3px_12px_rgba(73,66,212,0.28)] transition-all duration-150 disabled:opacity-40 disabled:shadow-none disabled:pointer-events-none cursor-pointer ml-auto whitespace-nowrap active:scale-[0.99]"
                   >
                     {isAnalyzing ? (
                       <>
@@ -567,7 +567,7 @@ export const TextMode: React.FC<TextModeProps> = ({
               </div>
 
               {analysisError && (
-                <div className="p-4 bg-[#FFF1F3] border border-[#F41D48]/25 rounded-xl flex items-start gap-2.5 text-xs text-rose-900">
+                <div className="p-3 sm:p-4 bg-[#FFF1F3] border border-[#F41D48]/25 rounded-xl flex items-start gap-2 text-[11px] sm:text-xs text-rose-900">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#F41D48]" />
                   <div>{analysisError}</div>
                 </div>

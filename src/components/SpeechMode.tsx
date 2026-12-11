@@ -171,7 +171,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
   );
 
   return (
-    <div className="max-w-6xl mx-auto space-y-5">
+    <div className="max-w-6xl mx-auto space-y-3 sm:space-y-5">
       {analysisResult ? (
         <div className="max-w-5xl mx-auto">
           <SpeechResults
@@ -183,7 +183,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
           />
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-2.5 sm:space-y-4">
           {/* Hand-Drawn Cartoon Learner Strip (aligned flush with studio grid) */}
           <SketchedLearnerCollage
             activeCategory={selectedCategory}
@@ -199,11 +199,11 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
 
           {/* Mobile View Toggle */}
           <div className="flex lg:hidden items-center justify-center">
-            <div className="inline-flex items-center bg-white/95 backdrop-blur-md p-1 rounded-xl border border-slate-200/80 shadow-2xs text-xs font-medium">
+            <div className="inline-flex items-center bg-white/95 backdrop-blur-md p-0.5 sm:p-1 rounded-lg sm:rounded-xl border border-slate-200/80 shadow-2xs text-[11px] sm:text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setMobileActiveView("drills")}
-                className={`px-4 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-colors cursor-pointer ${
                   mobileActiveView === "drills"
                     ? "bg-[#4942D4] text-white"
                     : "text-slate-600 hover:text-slate-900"
@@ -214,7 +214,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
               <button
                 type="button"
                 onClick={() => setMobileActiveView("studio")}
-                className={`px-4 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-colors cursor-pointer ${
                   mobileActiveView === "studio"
                     ? "bg-[#4942D4] text-white"
                     : "text-slate-600 hover:text-slate-900"
@@ -226,24 +226,24 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
           </div>
 
           {/* 2-Column Split Studio Workbench */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-stretch">
             {/* LEFT COLUMN: Practice Mode & Drills (5 cols) */}
             <div
               className={`lg:col-span-5 ${
                 mobileActiveView === "drills" ? "block" : "hidden lg:block"
               }`}
             >
-              <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] p-5 sm:p-6 flex flex-col h-[560px] lg:h-[590px]">
+              <div className="bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] p-3.5 sm:p-6 flex flex-col max-h-[70vh] sm:max-h-none sm:h-[560px] lg:h-[590px]">
                 {/* Mode Segmented Switcher */}
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
-                  <div className="flex items-center bg-slate-100/90 p-0.5 rounded-xl text-xs font-medium">
+                <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-4 border-b border-slate-100">
+                  <div className="flex items-center bg-slate-100/90 p-0.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-medium">
                     <button
                       type="button"
                       onClick={() => {
                         setPracticeType("challenge");
                         setCustomPromptText(selectedPrompt.text);
                       }}
-                      className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                         practiceType === "challenge"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -257,7 +257,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                         setPracticeType("custom");
                         setCustomPromptText("");
                       }}
-                      className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                         practiceType === "custom"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -271,7 +271,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                         setPracticeType("free");
                         setCustomPromptText("");
                       }}
-                      className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                         practiceType === "free"
                           ? "bg-white text-slate-950 shadow-2xs"
                           : "text-slate-500 hover:text-slate-900"
@@ -285,7 +285,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                     <button
                       type="button"
                       onClick={handleRandomPrompt}
-                      className="p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-[#4942D4] transition-colors shrink-0 cursor-pointer"
+                      className="p-1.5 sm:p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-[#4942D4] transition-colors shrink-0 cursor-pointer"
                       title="Random drill"
                     >
                       <Shuffle className="w-3.5 h-3.5" />
@@ -297,7 +297,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                 {practiceType === "challenge" && (
                   <>
                     {/* Quiet Category Filter Strip */}
-                    <div className="flex items-center gap-3.5 overflow-x-auto py-3 border-b border-slate-100 text-xs">
+                    <div className="flex items-center gap-3 sm:gap-3.5 overflow-x-auto no-scrollbar py-2 sm:py-3 border-b border-slate-100 text-[11px] sm:text-xs">
                       {[
                         { id: "all", label: "All" },
                         { id: "Pronunciation Drills", label: "Phonemes" },
@@ -322,7 +322,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                     </div>
 
                     {/* Clean Hairline-Divided Drill List */}
-                    <div className="flex-1 overflow-y-auto divide-y divide-slate-100/80 -mx-2 px-2 py-1">
+                    <div className="flex-1 overflow-y-auto divide-y divide-slate-100/80 -mx-1.5 sm:-mx-2 px-1.5 sm:px-2 py-1">
                       {filteredPrompts.map((prompt) => {
                         const isSelected = selectedPrompt.id === prompt.id;
                         const isPlayingThis = playingPromptId === prompt.id;
@@ -331,30 +331,30 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                           <div
                             key={prompt.id}
                             onClick={() => handleSelectPrompt(prompt)}
-                            className={`py-3 px-3 my-1 rounded-xl text-left transition-all duration-150 cursor-pointer ${
+                            className={`py-2 sm:py-3 px-2.5 sm:px-3 my-0.5 sm:my-1 rounded-lg sm:rounded-xl text-left transition-all duration-150 cursor-pointer ${
                               isSelected
                                 ? "bg-[#EEF0FF]/75 ring-1 ring-[#4942D4]/25"
                                 : "hover:bg-slate-50/90"
                             }`}
                           >
-                            <div className="flex items-baseline justify-between gap-2 mb-1">
+                            <div className="flex items-baseline justify-between gap-2 mb-0.5 sm:mb-1">
                               <span
-                                className={`text-sm font-serif font-semibold truncate ${
+                                className={`text-xs sm:text-sm font-serif font-semibold truncate ${
                                   isSelected ? "text-[#1E1B5E]" : "text-slate-900"
                                 }`}
                               >
                                 {prompt.title}
                               </span>
-                              <span className="text-[11px] font-mono text-[#0284C7] font-medium shrink-0">
+                              <span className="text-[10px] sm:text-[11px] font-mono text-[#0284C7] font-medium shrink-0">
                                 {prompt.targetPhonemes.join(" ")}
                               </span>
                             </div>
 
-                            <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                            <p className="text-[11px] sm:text-xs text-slate-600 line-clamp-2 leading-relaxed">
                               “{prompt.text}”
                             </p>
 
-                            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+                            <div className="mt-1.5 sm:mt-2 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400">
                               <span>{prompt.level}</span>
                               <button
                                 type="button"
@@ -376,7 +376,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                     </div>
 
                     {/* Quiet Footer Tip */}
-                    <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3 text-xs text-slate-500">
+                    <div className="pt-2.5 sm:pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3 text-[11px] sm:text-xs text-slate-500">
                       <span className="truncate">{selectedPrompt.focusHint}</span>
                       {onSwitchToSoundLab && (
                         <button
@@ -393,15 +393,15 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
 
                 {/* Custom Phrase Mode */}
                 {practiceType === "custom" && (
-                  <div className="flex-1 flex flex-col justify-between pt-4 space-y-4">
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-3">
-                        <CartoonGrammar className="w-10 h-10 shrink-0" />
+                  <div className="flex-1 flex flex-col justify-between pt-3 sm:pt-4 space-y-3 sm:space-y-4">
+                    <div className="space-y-3 sm:space-y-4">
+                      <div className="flex items-center gap-2.5 sm:gap-3">
+                        <CartoonGrammar className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" />
                         <div>
-                          <h3 className="text-sm font-serif font-semibold text-slate-900">
+                          <h3 className="text-xs sm:text-sm font-serif font-semibold text-slate-900">
                             Custom Phrase
                           </h3>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-[11px] sm:text-xs text-slate-500">
                             Enter any sentence to practice aloud.
                           </p>
                         </div>
@@ -411,12 +411,12 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                         value={customPromptText}
                         onChange={(e) => setCustomPromptText(e.target.value)}
                         placeholder="e.g. I'd like to schedule our quarterly review for Thursday afternoon."
-                        rows={4}
-                        className="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-[#4942D4] resize-none leading-relaxed transition-colors"
+                        rows={3}
+                        className="w-full p-2.5 sm:p-3.5 rounded-lg sm:rounded-xl border border-slate-200 bg-slate-50/70 text-slate-900 text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-[#4942D4] resize-none leading-relaxed transition-colors"
                       />
 
-                      <div className="space-y-1.5">
-                        <span className="text-xs text-slate-400 block">
+                      <div className="space-y-1">
+                        <span className="text-[11px] sm:text-xs text-slate-400 block">
                           Sample phrases
                         </span>
                         <div className="divide-y divide-slate-100">
@@ -429,7 +429,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                               key={sIdx}
                               type="button"
                               onClick={() => setCustomPromptText(sample)}
-                              className="w-full text-left text-xs py-2.5 text-slate-600 hover:text-[#4942D4] transition-colors cursor-pointer line-clamp-1"
+                              className="w-full text-left text-[11px] sm:text-xs py-2 sm:py-2.5 text-slate-600 hover:text-[#4942D4] transition-colors cursor-pointer line-clamp-1"
                             >
                               “{sample}”
                             </button>
@@ -438,23 +438,23 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-500 pt-3.5 border-t border-slate-100">
-                      Type a sentence above, then record it on the right.
+                    <p className="text-[11px] sm:text-xs text-slate-500 pt-2.5 sm:pt-3.5 border-t border-slate-100">
+                      Type a sentence above, then switch to Recorder to speak it.
                     </p>
                   </div>
                 )}
 
                 {/* Free Speech Mode */}
                 {practiceType === "free" && (
-                  <div className="flex-1 flex flex-col justify-between pt-4 space-y-4">
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-3">
-                        <CartoonLaptop className="w-10 h-10 shrink-0" />
+                  <div className="flex-1 flex flex-col justify-between pt-3 sm:pt-4 space-y-3 sm:space-y-4">
+                    <div className="space-y-3 sm:space-y-4">
+                      <div className="flex items-center gap-2.5 sm:gap-3">
+                        <CartoonLaptop className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" />
                         <div>
-                          <h3 className="text-sm font-serif font-semibold text-slate-900">
+                          <h3 className="text-xs sm:text-sm font-serif font-semibold text-slate-900">
                             Free Speech
                           </h3>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-[11px] sm:text-xs text-slate-500">
                             Speak naturally without a script.
                           </p>
                         </div>
@@ -475,11 +475,11 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                             desc: "Focus on natural pacing, rhythm, and linking words.",
                           },
                         ].map((topic, tIdx) => (
-                          <div key={tIdx} className="py-3.5 space-y-0.5">
-                            <div className="text-sm font-serif font-semibold text-slate-900">
+                          <div key={tIdx} className="py-2.5 sm:py-3.5 space-y-0.5">
+                            <div className="text-xs sm:text-sm font-serif font-semibold text-slate-900">
                               {topic.title}
                             </div>
-                            <div className="text-xs text-slate-500 leading-relaxed">
+                            <div className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                               {topic.desc}
                             </div>
                           </div>
@@ -487,8 +487,8 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-500 pt-3.5 border-t border-slate-100">
-                      Press Start Speaking on the right whenever you are ready.
+                    <p className="text-[11px] sm:text-xs text-slate-500 pt-2.5 sm:pt-3.5 border-t border-slate-100">
+                      Press Start Speaking whenever you are ready.
                     </p>
                   </div>
                 )}
@@ -514,7 +514,7 @@ export const SpeechMode: React.FC<SpeechModeProps> = ({
               />
 
               {analysisError && (
-                <div className="mt-4 p-4 bg-[#FFF1F3] border border-[#F41D48]/25 rounded-xl flex items-start gap-2.5 text-xs text-rose-900">
+                <div className="mt-3 sm:mt-4 p-3 sm:p-4 bg-[#FFF1F3] border border-[#F41D48]/25 rounded-xl flex items-start gap-2 text-[11px] sm:text-xs text-rose-900">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#F41D48]" />
                   <div>{analysisError}</div>
                 </div>

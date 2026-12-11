@@ -106,18 +106,42 @@
   font-family: "JetBrains Mono", monospace !important;
 }
 
-/* Font Size Scales */
+/* Font Size Scales (slightly tighter on narrow mobile viewports so UI stays balanced) */
 .font-size-sm {
-  font-size: 0.91rem;
+  font-size: 0.875rem;
 }
 .font-size-base {
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 .font-size-lg {
-  font-size: 1.09rem;
+  font-size: 1.03rem;
 }
 .font-size-xl {
-  font-size: 1.22rem;
+  font-size: 1.14rem;
+}
+
+@media (min-width: 640px) {
+  .font-size-sm {
+    font-size: 0.91rem;
+  }
+  .font-size-base {
+    font-size: 1rem;
+  }
+  .font-size-lg {
+    font-size: 1.09rem;
+  }
+  .font-size-xl {
+    font-size: 1.22rem;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom subtle card styling */

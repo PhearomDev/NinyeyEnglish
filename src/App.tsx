@@ -147,7 +147,7 @@ export default function App() {
       />
 
       {/* Sticky Minimal Navigation Header */}
-      <div className="sticky top-0 z-40 px-4 sm:px-6 pt-3.5 pb-1">
+      <div className="sticky top-0 z-40 px-2.5 sm:px-6 pt-2 sm:pt-3.5 pb-1">
         <Header
           currentMode={currentMode}
           onSelectMode={(mode) => {
@@ -165,19 +165,19 @@ export default function App() {
       </div>
 
       {/* Main Content Workbench */}
-      <main className="relative z-10 flex-1 py-4 sm:py-5 px-4 sm:px-6">
+      <main className="relative z-10 flex-1 py-2.5 sm:py-5 px-2.5 sm:px-6">
         {currentMode === "speech" && (
           <>
             {activeSpeechReview ? (
               <div className="max-w-5xl mx-auto">
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-600 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <div className="mb-3 sm:mb-4 flex items-center justify-between gap-2">
+                  <span className="text-[11px] sm:text-xs font-medium text-slate-600 bg-white px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-slate-200/80 shadow-2xs">
                     Saved speech review
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveSpeechReview(null)}
-                    className="text-xs font-medium text-slate-700 hover:text-[#4942D4] bg-white px-3.5 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs cursor-pointer transition-colors"
+                    className="text-[11px] sm:text-xs font-medium text-slate-700 hover:text-[#4942D4] bg-white px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-slate-200/80 shadow-2xs cursor-pointer transition-colors"
                   >
                     ← Back to Speech
                   </button>
@@ -203,14 +203,14 @@ export default function App() {
           <>
             {activeTextReview ? (
               <div className="max-w-5xl mx-auto">
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-600 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <div className="mb-3 sm:mb-4 flex items-center justify-between gap-2">
+                  <span className="text-[11px] sm:text-xs font-medium text-slate-600 bg-white px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-slate-200/80 shadow-2xs">
                     Saved writing review
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveTextReview(null)}
-                    className="text-xs font-medium text-slate-700 hover:text-[#4942D4] bg-white px-3.5 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs cursor-pointer transition-colors"
+                    className="text-[11px] sm:text-xs font-medium text-slate-700 hover:text-[#4942D4] bg-white px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-slate-200/80 shadow-2xs cursor-pointer transition-colors"
                   >
                     ← Back to Writing
                   </button>
@@ -265,13 +265,13 @@ export default function App() {
       </main>
 
       {/* Quiet Minimal Footer */}
-      <footer className="relative z-10 py-4 px-4 sm:px-6 text-xs text-slate-600">
-        <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-2 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/75 shadow-[0_2px_12px_rgba(30,27,94,0.03)]">
+      <footer className="relative z-10 py-2.5 sm:py-4 px-2.5 sm:px-6 text-[11px] sm:text-xs text-slate-600">
+        <div className="max-w-6xl mx-auto flex items-center justify-between px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/75 shadow-[0_2px_12px_rgba(30,27,94,0.03)]">
           <img
             src="/assets/aistudio/Code_Generated_Image_e29f22eb.png"
             alt="Niyey English"
             referrerPolicy="no-referrer"
-            className="h-8 w-auto object-contain"
+            className="h-6 sm:h-8 w-auto object-contain"
           />
           <span className="text-slate-400 tabular-nums">© 2026</span>
         </div>

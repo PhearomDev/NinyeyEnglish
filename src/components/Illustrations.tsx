@@ -125,42 +125,42 @@ export const SketchedLearnerCollage: React.FC<{
       id: "Pronunciation Drills",
       name: "Phonetics",
       accentColor: "#2EA8FF",
-      component: <CartoonPhonetics className="w-11 h-11 mx-auto" />,
+      component: <CartoonPhonetics className="w-7 h-7 sm:w-11 sm:h-11 mx-auto" />,
     },
     {
       id: "Past Tense -ed",
       name: "-ED Endings",
       accentColor: "#F41D48",
-      component: <CartoonMouthGuide className="w-11 h-11 mx-auto" />,
+      component: <CartoonMouthGuide className="w-7 h-7 sm:w-11 sm:h-11 mx-auto" />,
     },
     {
       id: "Workplace & Career",
       name: "Workplace",
       accentColor: "#4942D4",
-      component: <CartoonFluency className="w-11 h-11 mx-auto" />,
+      component: <CartoonFluency className="w-7 h-7 sm:w-11 sm:h-11 mx-auto" />,
     },
     {
       id: "Everyday English",
       name: "Daily",
       accentColor: "#E5A800",
-      component: <CartoonCat className="w-11 h-11 mx-auto" />,
+      component: <CartoonCat className="w-7 h-7 sm:w-11 sm:h-11 mx-auto" />,
     },
     {
       id: "Grammar",
       name: "Grammar",
       accentColor: "#4942D4",
-      component: <CartoonGrammar className="w-11 h-11 mx-auto" />,
+      component: <CartoonGrammar className="w-7 h-7 sm:w-11 sm:h-11 mx-auto" />,
     },
     {
       id: "Idioms & Fluency",
       name: "Idioms",
       accentColor: "#2EA8FF",
-      component: <CartoonLaptop className="w-11 h-11 mx-auto" />,
+      component: <CartoonLaptop className="w-7 h-7 sm:w-11 sm:h-11 mx-auto" />,
     },
   ];
 
   return (
-    <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 w-full">
+    <div className="flex sm:grid sm:grid-cols-6 gap-1.5 sm:gap-2.5 w-full overflow-x-auto no-scrollbar py-0.5">
       {characters.map((char) => {
         const isSelected = activeCategory === char.id;
         return (
@@ -168,10 +168,10 @@ export const SketchedLearnerCollage: React.FC<{
             key={char.id}
             type="button"
             onClick={() => onSelectCategory?.(char.id)}
-            className={`group px-3 py-2.5 rounded-2xl transition-all duration-150 cursor-pointer flex flex-col items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4942D4]/30 ${
+            className={`group shrink-0 min-w-[74px] sm:min-w-0 px-2 sm:px-3 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all duration-150 cursor-pointer flex flex-col items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4942D4]/30 ${
               isSelected
-                ? "bg-white border border-[#4942D4]/55 ring-2 ring-[#4942D4]/15 shadow-[0_6px_20px_rgba(73,66,212,0.12)] -translate-y-0.5"
-                : "bg-white/95 border border-slate-200/80 shadow-[0_2px_12px_rgba(30,27,94,0.04)] hover:bg-white hover:border-slate-300/90 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(30,27,94,0.08)]"
+                ? "bg-white border border-[#4942D4]/55 ring-2 ring-[#4942D4]/15 shadow-[0_4px_14px_rgba(73,66,212,0.12)] sm:-translate-y-0.5"
+                : "bg-white/95 border border-slate-200/80 shadow-[0_2px_10px_rgba(30,27,94,0.04)] hover:bg-white hover:border-slate-300/90 sm:hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(30,27,94,0.08)]"
             }`}
             title={`Filter ${char.name} drills`}
           >
@@ -179,7 +179,7 @@ export const SketchedLearnerCollage: React.FC<{
               {char.component}
             </div>
             <span
-              className={`text-xs font-medium mt-1 whitespace-nowrap ${
+              className={`text-[10px] sm:text-xs font-medium mt-0.5 sm:mt-1 whitespace-nowrap ${
                 isSelected ? "text-[#4942D4] font-semibold" : "text-slate-600 group-hover:text-slate-950"
               }`}
             >
